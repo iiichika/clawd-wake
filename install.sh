@@ -16,10 +16,12 @@ fi
 mkdir -p "$DATA"
 if [ ! -f "$DATA/config.json" ]; then
   printf '{\n  "name": "Clawd",\n  "mainFile": "MEMORY.md",\n  "anchorsDir": "anchors",\n  "mirrorDir": ""\n}\n' > "$DATA/config.json"
+  chmod 600 "$DATA/config.json"
   echo "已写入 $DATA/config.json"
 fi
 if [ ! -f "$DATA/persona.md" ]; then
   cp "$HERE/persona/persona.md" "$DATA/persona.md"
+  chmod 600 "$DATA/persona.md"
   echo "已写入 $DATA/persona.md"
 fi
 

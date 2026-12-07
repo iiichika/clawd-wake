@@ -9,9 +9,10 @@ import { consolidate } from '../src/consolidate.mjs'
 import { recall } from '../src/indexer.mjs'
 import { remember } from '../src/remember.mjs'
 import { forget } from '../src/forget.mjs'
-import { push, pull } from '../src/sync.mjs'
+import { push, pull, sync } from '../src/sync.mjs'
 import { saveSkill, forgetSkill } from '../src/skills.mjs'
 import { addOpen, closeOpen, viewNow } from '../src/now.mjs'
+import { readFileSync } from 'node:fs'
 
 function rootWith(device, mirror) {
   const root = mkdtempSync(join(tmpdir(), 'clawd-sync-'))
@@ -65,4 +66,23 @@ test('两台设备经文件夹同步事件、锚点、墓碑、技能', () => {
   push(A.db, A.cfg)
   pull(B.db, B.cfg)
   assert.equal(viewNow(B.db).open.length, 0, '关闭状态应该传播')
+})
+
+test('首次 both 建目录并推送；双设备主档并集', () => {
+  const base = mkdtempSync(join(tmpdir(), 'clawd-first-'))
+  const mirror = join(base, 'mirror')
+  const A = rootWith('aaaaaa', mirror)
+  const B = rootWith('bbbbbb', mirror)
+
+  remember(A.db, A.cfg, { title: 'A 的结论', body: 'A 写的。', topic: '杂项' })
+  assert.equal(sync(A.db, A.cfg, 'both').ok, true)
+  assert.equal(existsSync(join(mirror, 'main', 'MEMORY.md')), true)
+
+  sync(B.db, B.cfg, 'both')
+  remember(B.db, B.cfg, { title: 'B 的结论', body: 'B 写的。', topic: '杂项' })
+  sync(B.db, B.cfg, 'both')
+  sync(A.db, A.cfg, 'both')
+
+  assert.match(readFileSync(A.cfg.mainFile, 'utf8'), /B 的结论/)
+  assert.match(readFileSync(B.cfg.mainFile, 'utf8'), /A 的结论/)
 })

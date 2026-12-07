@@ -276,7 +276,12 @@ export function sync(db, cfg, direction = 'both') {
   if (direction === 'pull') return pull(db, cfg)
   if (direction === 'push') return push(db, cfg)
   const p = pull(db, cfg)
-  if (!p.ok) return p
+  if (!p.ok) {
+    // 首次同步时镜像目录还不存在：pull 报「目录不存在」，仍然要把本地推上去
+    if (!String(p.reason || '').includes('同步目录不存在')) return p
+    const s = push(db, cfg)
+    return { ok: s.ok, direction: 'both', pull: p, push: s, firstPush: true }
+  }
   const s = push(db, cfg)
   return { ok: s.ok, direction: 'both', pull: p, push: s }
 }
