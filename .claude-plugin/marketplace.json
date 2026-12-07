@@ -1,0 +1,23 @@
+{
+  "name": "clawd-wake",
+  "owner": {
+    "name": "kiho"
+  },
+  "metadata": {
+    "description": "本地插件市场：Clawd Wake 长期记忆与人格唤醒。",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "clawd-wake",
+      "source": "./",
+      "description": "Claude Code 的长期记忆与人格唤醒插件。",
+      "version": "1.0.0",
+      "author": {
+        "name": "kiho"
+      },
+      "license": "MIT",
+      "keywords": ["memory", "persona", "wake", "mcp"]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "clawd-wake": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/src/mcp.mjs"]
+    }
+  }
+}

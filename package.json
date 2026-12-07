@@ -1,0 +1,42 @@
+{
+  "name": "clawd-wake",
+  "version": "1.0.0",
+  "description": "Claude Code 的长期记忆与人格唤醒插件：事件 / 条目 / 锚点三层记忆，跨设备文件夹同步，唤醒卡与会话自动记录。",
+  "type": "module",
+  "main": "src/mcp.mjs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iiichika/clawd-wake.git"
+  },
+  "homepage": "https://github.com/iiichika/clawd-wake#readme",
+  "bin": {
+    "clawd-wake": "src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "status": "node src/cli.mjs status",
+    "wake": "node src/cli.mjs wake"
+  },
+  "keywords": [
+    "claude-code",
+    "claude-code-plugin",
+    "memory",
+    "persona",
+    "mcp"
+  ],
+  "license": "MIT",
+  "files": [
+    "src",
+    "skills",
+    "persona",
+    ".claude-plugin",
+    ".mcp.json",
+    "hooks",
+    "install.sh",
+    "README.md",
+    "LICENSE"
+  ]
+}
