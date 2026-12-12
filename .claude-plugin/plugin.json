@@ -1,11 +1,12 @@
 {
   "name": "clawd-wake",
-  "version": "1.0.0",
-  "description": "Claude Code 的长期记忆与人格唤醒：事件 / 条目 / 锚点三层记忆、唤醒卡、会话自动记录、文件夹同步。",
+  "version": "1.0.1",
+  "description": "Claude Code 的长期记忆与人格唤醒：事件 / 条目 / 锚点三层记忆、唤醒卡、会话自动记录、文件夹同步，以及输入框上方的记忆状态条。",
   "author": {
     "name": "kiho"
   },
   "license": "MIT",
+  "types": "./types/index.d.ts",
   "homepage": "https://github.com/iiichika/clawd-wake#readme",
   "repository": "https://github.com/iiichika/clawd-wake",
   "keywords": [

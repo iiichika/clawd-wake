@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "本地插件市场：Clawd Wake 长期记忆与人格唤醒。",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "plugins": [
     {
       "name": "clawd-wake",
       "source": "./",
-      "description": "Claude Code 的长期记忆与人格唤醒插件。",
-      "version": "1.0.0",
+      "description": "Claude Code 的长期记忆与人格唤醒插件，含记忆状态条。",
+      "version": "1.0.1",
       "author": {
         "name": "kiho"
       },

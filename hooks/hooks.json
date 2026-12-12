@@ -1,5 +1,6 @@
 {
-  "description": "Clawd Wake：会话开始注入醒来卡，提交时记录原话，结束时记录回复。",
+  "description": "Clawd Wake：会话开始注入醒来卡，提交时记录原话，结束时记录回复；输入框上方常驻记忆状态条。",
+  "modules": ["./bar.tsx"],
   "hooks": {
     "SessionStart": [
       {
