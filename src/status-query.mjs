@@ -5,13 +5,14 @@ import { openDb } from './db.mjs'
 import { dataRoot } from './paths.mjs'
 import { renderCard } from './card.mjs'
 
+const RECENT_SQL = `SELECT title, created_at AS "when", topic, kind FROM anchors ORDER BY created_at DESC LIMIT 5`
+
 const SQL = `SELECT json_object(
   'events', (SELECT COUNT(*) FROM events),
   'entries', (SELECT COUNT(*) FROM entries),
   'high', (SELECT COUNT(*) FROM entries WHERE salience = 'high'),
   'anchors', (SELECT COUNT(*) FROM anchors),
   'tombstones', (SELECT COUNT(*) FROM tombstones),
-  'recent', (SELECT json_group_array(json_object('title', title, 'when', created_at, 'topic', topic, 'kind', kind)) FROM (SELECT title, created_at, topic, kind FROM anchors ORDER BY created_at DESC LIMIT 5)),
   'now', (SELECT value FROM state WHERE key = 'now')
 ) AS s;`
 
@@ -20,6 +21,7 @@ export function queryWakeStatus(root = dataRoot(), { includeCard = false, sessio
     const { db, cfg } = openDb(root)
     const row = db.prepare(SQL).get()
     const base = JSON.parse((row && row.s) || '{}')
+    const recent = db.prepare(RECENT_SQL).all()
 
     let fileCfg = {}
     try {
@@ -50,7 +52,7 @@ export function queryWakeStatus(root = dataRoot(), { includeCard = false, sessio
       high: Number(base.high) || 0,
       anchors: Number(base.anchors) || 0,
       tombstones: Number(base.tombstones) || 0,
-      recent: Array.isArray(base.recent) ? base.recent.slice(0, 5) : [],
+      recent,
       doing,
       open,
       semantic: Boolean(fileCfg.semantic ?? cfg.semantic),
