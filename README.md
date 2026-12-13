@@ -2,7 +2,7 @@
 
 面向 **Google Antigravity** 的本地三层长期记忆插件（原始事件 → 观察条目 → 反思锚点），内置 MCP 工具、Antigravity 生命周期钩子、侧边栏面板（Aux Pane）以及 **macOS 原生毛玻璃桌面悬浮胶囊状态条**。
 
-> 如果你使用的是 **Claude Code**，请移步姐妹仓库：[iiichika/clawd-wake](https://github.com/iiichika/clawd-wake)。两套插件数据目录与仓库完全独立，互不干扰。
+> 如果你使用的是 **Claude Code**，请切换到本仓库的 **`main` 分支**：[iiichika/clawd-wake (`main`)](https://github.com/iiichika/clawd-wake/tree/main)。两个分支代码与本地数据目录（`~/.hachimi-memory` / `~/.clawd-memory`）完全隔离，互不干扰。
 
 ## 核心能力
 
@@ -36,7 +36,7 @@
 要求：**Node.js ≥ 24**（使用内置 `node:sqlite`），macOS 悬浮胶囊需要 Xcode Command Line Tools（`/usr/bin/swiftc`）。
 
 ```bash
-git clone https://github.com/iiichika/hachimi-wake.git
+git clone -b antigravity https://github.com/iiichika/clawd-wake.git hachimi-wake
 cd hachimi-wake
 ./install.sh
 ```
