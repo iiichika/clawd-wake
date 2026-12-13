@@ -1,0 +1,31 @@
+{
+  "name": "hachimi-wake",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Three-layer long-term memory system for Google Antigravity with MCP tools, lifecycle hooks, Aux Pane sidecar, and a native macOS floating status capsule.",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "hachimi-wake": "./src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --no-warnings --test test/*.test.mjs",
+    "mcp": "node --no-warnings src/mcp.mjs",
+    "cli": "node --no-warnings src/cli.mjs",
+    "bar": "node --no-warnings src/cli.mjs bar show"
+  },
+  "keywords": [
+    "google-antigravity",
+    "antigravity-plugin",
+    "memory",
+    "mcp",
+    "sqlite",
+    "macos"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iiichika/hachimi-wake.git"
+  }
+}

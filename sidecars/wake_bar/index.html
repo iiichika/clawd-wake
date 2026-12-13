@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>记忆状态条</title>
+  <script src="/preload.js"></script>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #11101d;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-strong: rgba(123, 97, 255, 0.10);
+      --border: rgba(138, 116, 255, 0.25);
+      --text: #f1effa;
+      --muted: rgba(235, 230, 255, 0.62);
+      --accent: #9b87ff;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --err: #f87171;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8f7fc;
+        --surface: rgba(88, 66, 196, 0.05);
+        --surface-strong: rgba(123, 97, 255, 0.12);
+        --border: rgba(110, 86, 230, 0.22);
+        --text: #1c1930;
+        --muted: rgba(35, 28, 68, 0.62);
+        --accent: #6849ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0;
+    }
+    .sparkle { color: var(--accent); }
+    .controls { display: flex; gap: 6px; flex-wrap: wrap; }
+    button {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { background: var(--surface-strong); }
+    button[aria-pressed="true"] {
+      background: var(--surface-strong);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .cc-bar {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+    }
+    .cc-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dot { font-size: 11px; color: var(--ok); }
+    .dot.err { color: var(--err); }
+    .cc-main { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .cc-sub { color: var(--muted); flex: 1; min-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .stat-label { font-size: 11px; color: var(--muted); }
+    .stat-val { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .list { margin: 0; padding: 0; list-style: none; }
+    .list li {
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(128, 128, 160, 0.10);
+      display: flex;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .list li:last-child { border-bottom: none; }
+    .date { color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+    .empty { color: var(--muted); font-size: 12px; }
+    .tag-doing { color: #60a5fa; }
+    .tag-open { color: var(--warn); }
+    pre.wake {
+      margin: 6px 0 0;
+      padding: 10px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.22);
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 11.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1 class="title"><span class="sparkle">✦</span> <span id="persona-name">哈基米</span> · 记忆状态条</h1>
+    <div class="controls">
+      <button id="btn-bar" type="button" aria-pressed="false" title="开关 macOS 桌面悬浮胶囊状态条">▣ 桌面悬浮条</button>
+      <button id="btn-reset" type="button" title="重置桌面悬浮条位置" hidden>↺ 归位</button>
+      <button id="btn-sync" type="button" title="立即巩固事件为观察条目">⟳ 巩固</button>
+    </div>
+  </header>
+
+  <section class="cc-bar">
+    <div class="cc-row">
+      <span id="dot" class="dot">●</span>
+      <span id="bar-summary" class="cc-main">记忆 0 · 锚点 0 · 本地</span>
+      <span id="bar-latest" class="cc-sub">加载中…</span>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="stat"><div class="stat-label">事件原话</div><div id="st-events" class="stat-val">0</div></div>
+    <div class="stat"><div class="stat-label">观察条目</div><div id="st-entries" class="stat-val">0</div></div>
+    <div class="stat"><div class="stat-label">长期锚点</div><div id="st-anchors" class="stat-val">0</div></div>
+    <div class="stat"><div class="stat-label">高显著</div><div id="st-high" class="stat-val">0</div></div>
+    <div class="stat"><div class="stat-label">遗忘墓碑</div><div id="st-tomb" class="stat-val">0</div></div>
+    <div class="stat"><div class="stat-label">语义重排</div><div id="st-sem" class="stat-val">关</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">当下情境与未闭合</div>
+    <div id="state-box" class="empty">当前没有正在忙或悬着的事</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">最近锚点</div>
+    <ul id="anchors-list" class="list"><li class="empty">还没有提炼出的锚点</li></ul>
+  </section>
+
+  <details class="card">
+    <summary class="card-title" style="cursor:pointer;margin-bottom:0">实时醒来卡预览</summary>
+    <pre id="wake-card" class="wake"></pre>
+  </details>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    function render(s) {
+      if (!s) return;
+      $('persona-name').textContent = s.name || '哈基米';
+      $('dot').className = s.ok ? 'dot' : 'dot err';
+      $('bar-summary').textContent = `记忆 ${s.entries ?? 0} · 锚点 ${s.anchors ?? 0} · ${s.sync || '本地'}`;
+      const latest = s.doing ? `在忙：${s.doing}` : (s.recent && s.recent[0] ? `最近：${s.recent[0].title}` : '等待新记忆…');
+      $('bar-latest').textContent = latest;
+
+      $('st-events').textContent = s.events ?? 0;
+      $('st-entries').textContent = s.entries ?? 0;
+      $('st-anchors').textContent = s.anchors ?? 0;
+      $('st-high').textContent = s.high ?? 0;
+      $('st-tomb').textContent = s.tombstones ?? 0;
+      $('st-sem').textContent = s.semantic ? '开' : '关';
+
+      const parts = [];
+      if (s.doing) parts.push(`<div class="tag-doing">● 在忙：${esc(s.doing)}</div>`);
+      if (Array.isArray(s.open) && s.open.length) {
+        for (const item of s.open) parts.push(`<div class="tag-open">○ 悬着：${esc(item)}</div>`);
+      }
+      $('state-box').innerHTML = parts.length ? parts.join('') : '<span class="empty">当前没有正在忙或悬着的事</span>';
+
+      const ul = $('anchors-list');
+      if (Array.isArray(s.recent) && s.recent.length) {
+        ul.innerHTML = s.recent.map((r) => `<li><span class="date">${esc((r.when || '').slice(0, 10))}</span><span>${esc(r.title || '')}</span></li>`).join('');
+      } else {
+        ul.innerHTML = '<li class="empty">还没有提炼出的锚点</li>';
+      }
+
+      if (s.card) $('wake-card').textContent = s.card;
+
+      const fb = s.floatingBar || {};
+      const btnBar = $('btn-bar');
+      if (!fb.supported) {
+        btnBar.hidden = true;
+      } else {
+        btnBar.hidden = false;
+        btnBar.setAttribute('aria-pressed', fb.running ? 'true' : 'false');
+        btnBar.textContent = fb.running ? '▣ 悬浮条：开' : '▣ 悬浮条：关';
+        $('btn-reset').hidden = !fb.running;
+      }
+    }
+
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    async function call(path, method = 'GET') {
+      try {
+        const r = await fetch(path, { method, headers: { 'Content-Type': 'application/json' }, ...(method === 'POST' ? { body: '{}' } : {}) });
+        const data = await r.json();
+        render(data);
+      } catch {}
+    }
+
+    $('btn-bar').addEventListener('click', () => call('/api/bar/toggle', 'POST'));
+    $('btn-reset').addEventListener('click', () => call('/api/bar/reset', 'POST'));
+    $('btn-sync').addEventListener('click', () => call('/api/consolidate', 'POST'));
+
+    call('/api/state');
+    setInterval(() => call('/api/state'), 5000);
+  </script>
+</body>
+</html>

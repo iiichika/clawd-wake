@@ -1,0 +1,24 @@
+{
+  "command": "node",
+  "args": ["--disable-warning=ExperimentalWarning", "main.mjs"],
+  "restart_policy": "always",
+  "display_name": "记忆状态条",
+  "description": "哈基米三层长期记忆实时状态看板与 macOS 桌面悬浮胶囊状态条控制器。",
+  "env": {
+    "WAKE_HOST": "antigravity"
+  },
+  "has_web_ui": true,
+  "agent_permissions": {
+    "allows_user_interactions": false
+  },
+  "ui_config": {
+    "display_name": "记忆状态条",
+    "views": [
+      {
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "记忆状态条"
+      }
+    ]
+  }
+}

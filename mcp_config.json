@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "hachimi-wake": {
+      "command": "/bin/sh",
+      "args": ["./scripts/run-node.sh", "./src/mcp.mjs"],
+      "cwd": "."
+    }
+  }
+}

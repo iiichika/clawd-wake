@@ -1,0 +1,18 @@
+{
+  "name": "hachimi-wake",
+  "displayName": "Hachimi Wake",
+  "version": "1.0.0",
+  "description": "Google Antigravity 三层长期记忆系统（原始事件 / 观察条目 / 反思锚点），内置生命周期钩子、MCP 工具、侧边栏面板与 macOS 桌面悬浮胶囊状态条。",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "iiichika",
+    "url": "https://github.com/iiichika"
+  },
+  "repository": "https://github.com/iiichika/hachimi-wake",
+  "homepage": "https://github.com/iiichika/hachimi-wake",
+  "suggestedPrompts": [
+    "帮我看看现在记了多少记忆、锚点和待办",
+    "把桌面悬浮记忆胶囊重新打开",
+    "回忆一下我们之前定过的协作规则"
+  ]
+}

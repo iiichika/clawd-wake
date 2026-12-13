@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="nebula" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4FACFE"/>
+      <stop offset="50%" stop-color="#7B61FF"/>
+      <stop offset="100%" stop-color="#C471ED"/>
+    </linearGradient>
+    <linearGradient id="earInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9CEE"/>
+      <stop offset="100%" stop-color="#B388FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="20" width="216" height="216" rx="52" fill="#131126" stroke="url(#nebula)" stroke-width="8"/>
+  <path d="M58 108 L46 46 L102 76 Z" fill="url(#nebula)"/>
+  <path d="M64 98 L56 58 L92 78 Z" fill="url(#earInner)" opacity="0.85"/>
+  <path d="M198 108 L210 46 L154 76 Z" fill="url(#nebula)"/>
+  <path d="M192 98 L200 58 L164 78 Z" fill="url(#earInner)" opacity="0.85"/>
+  <path d="M128 54 C133 98 158 123 202 128 C158 133 133 158 128 202 C123 158 98 133 54 128 C98 123 123 98 128 54 Z" fill="url(#nebula)"/>
+  <circle cx="188" cy="184" r="8" fill="#4FACFE"/>
+</svg>
