@@ -4,7 +4,7 @@ Claude Code 的长期记忆与人格唤醒插件。把「事件 / 条目 / 锚�
 
 灵感与结构来自 [dsh-xiaoyu-wake](https://github.com/abrahamadams2436-glitch/dsh-xiaoyu-wake)，按 Claude Code 的插件、Hook 与 MCP 规范重写。
 
-> 如果你使用的是 **Google Antigravity**，请移步独立姐妹仓库：[iiichika/hachimi-wake](https://github.com/iiichika/hachimi-wake)（两套插件与记忆库完全隔离，互不混用）。
+> 如果你使用的是 **Google Antigravity**，请切换到本仓库的 **`antigravity` 分支**：[iiichika/clawd-wake (`antigravity`)](https://github.com/iiichika/clawd-wake/tree/antigravity)（两个分支代码与本地记忆库完全隔离，互不混用）。
 
 ## 它做什么
 
